@@ -2,8 +2,11 @@
   "name": "Cloud PC",
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
   "features": {
-    "ghcr.io/devcontainers/features/desktop-lite:1": {}
+    "ghcr.io/devcontainers/features/desktop-lite:1": {},
+    "ghcr.io/devcontainers/features/python:1": { "version": "3.12" },
+    "ghcr.io/devcontainers/features/git:1": { "version": "os-provided" }
   },
   "forwardPorts": [6080],
-  "hostRequirements": { "cpus": 4 }
+  "hostRequirements": { "cpus": 4 },
+  "postCreateCommand": "pip install --upgrade pip wheel && pip install uv"
 }
